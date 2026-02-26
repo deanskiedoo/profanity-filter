@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'moderation' => [
+        'url' => env('MODERATION_SERVICE_URL')
+    ],
+
 ];

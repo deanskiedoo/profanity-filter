@@ -4,6 +4,8 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -23,5 +25,16 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+Route::get('/test-toxicity', function (\Illuminate\Http\Request $request) {
+
+    $response = \Illuminate\Support\Facades\Http::post(
+        env('MODERATION_SERVICE_URL'),
+        ['text' => $request->query('text')]
+    );
+
+    return response()->json($response->json());
+});
+
 
 require __DIR__.'/auth.php';
